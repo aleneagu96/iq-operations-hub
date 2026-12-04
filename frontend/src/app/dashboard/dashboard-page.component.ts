@@ -97,7 +97,6 @@ export class DashboardPage implements OnInit {
     this.period = period;
     this.loadDashboard();
   }
-
   reorderWidgets(event: CdkDragDrop<DashboardWidgetId[]>, column: DashboardColumn): void {
     if (event.previousIndex === event.currentIndex) {
       return;

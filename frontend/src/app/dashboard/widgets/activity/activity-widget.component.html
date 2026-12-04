@@ -1,0 +1,28 @@
+<article class="panel activity-panel">
+  <div class="panel-heading">
+    <div>
+      <h2>Recent activity</h2>
+      <p>Latest updates from your team</p>
+    </div>
+  </div>
+  <div class="activity-list">
+    @for (activity of activities; track activity.person + activity.time) {
+      <div class="activity-row">
+        <span class="avatar" [class]="'avatar avatar-' + activity.color">{{
+          activity.initials
+        }}</span>
+        <div class="activity-copy">
+          <p>
+            <strong>{{ activity.person }}</strong> {{ activity.action }}
+            <a routerLink="/projects">{{ activity.target }}</a>
+          </p>
+          <span>{{ activity.time }}</span>
+        </div>
+      </div>
+    } @empty {
+      @if (!isLoading) {
+        <p class="empty-activity">No matching activity found.</p>
+      }
+    }
+  </div>
+</article>

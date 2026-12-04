@@ -1,0 +1,64 @@
+<section class="resource-page">
+  <header class="resource-heading">
+    <div>
+      <div class="eyebrow">YOUR WORK</div>
+      <h1>My tasks</h1>
+      <p>Stay on top of the work assigned to you.</p>
+    </div>
+    <label class="filter-control">
+      <span>Show</span>
+      <select
+        [ngModel]="status"
+        (ngModelChange)="onStatusChange($event)"
+        aria-label="Filter tasks by status"
+      >
+        <option>All</option>
+        <option>To do</option>
+        <option>In progress</option>
+        <option>Done</option>
+      </select>
+    </label>
+  </header>
+
+  @if (errorMessage) {
+    <p class="error-message" role="alert">{{ errorMessage }}</p>
+  } @else {
+    <section class="task-list" aria-label="Tasks">
+      @for (task of tasks; track task.id) {
+        <article class="task-card">
+          <div class="task-check" [class.is-done]="task.status === 'Done'">
+            @if (task.status === 'Done') {
+              <span aria-label="Completed">✓</span>
+            }
+          </div>
+          <div class="task-main">
+            <div class="task-meta">
+              <span>{{ task.id }}</span><span class="meta-separator">·</span
+              ><span>{{ task.project }}</span>
+            </div>
+            <h2>{{ task.title }}</h2>
+            <p>{{ task.description }}</p>
+            <span class="due-date">Due {{ task.dueDate }}</span>
+          </div>
+          <div class="task-badges">
+            <span class="priority" [class]="'priority priority-' + task.priority.toLowerCase()"
+              >{{ task.priority }} priority</span
+            >
+            <span
+              class="status"
+              [class]="'status status-' + task.status.toLowerCase().replace(' ', '-')"
+              >{{ task.status }}</span
+            >
+          </div>
+        </article>
+      } @empty {
+        @if (!isLoading) {
+          <p class="empty-state">No tasks match this status.</p>
+        }
+      }
+      @if (isLoading) {
+        <p class="empty-state">Loading your tasks…</p>
+      }
+    </section>
+  }
+</section>

@@ -1,0 +1,81 @@
+<article class="panel projects-panel" id="projects">
+  <div class="panel-heading">
+    <div>
+      <h2>Project progress</h2>
+      <p>A quick look at what your team is working on</p>
+    </div>
+    @if (showViewAll) {
+      <a class="text-link" routerLink="/projects">View all <span aria-hidden="true">→</span></a>
+    }
+  </div>
+  <div class="project-table-wrap">
+    <table class="project-table">
+      <thead>
+        <tr>
+          <th>PROJECT</th>
+          <th>TEAM</th>
+          <th>PROGRESS</th>
+          <th>DUE DATE</th>
+          <th>STATUS</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (project of projects; track project.name) {
+          <tr>
+            <td>
+              <span class="project-name"
+                ><span class="project-mark" [class]="'project-mark mark-' + project.color">{{
+                  project.name.slice(0, 1)
+                }}</span
+                ><span
+                  ><strong>{{ project.name }}</strong
+                  ><small>{{ project.organization }}</small></span
+                ></span
+              >
+            </td>
+            <td>
+              <span class="avatar-stack">
+                @for (initial of project.initials; track initial) {
+                  <span
+                    class="avatar avatar-small"
+                    [class]="'avatar avatar-small avatar-' + memberColor(initial)"
+                    >{{ initial }}</span
+                  >
+                }
+              </span>
+            </td>
+            <td>
+              <span class="project-progress"
+                ><span class="progress-track"
+                  ><span
+                    [style.width.%]="project.progress"
+                    [class]="'progress-' + project.color"
+                  ></span></span
+                ><small>{{ project.progress }}%</small></span
+              >
+            </td>
+            <td class="due-date">{{ project.dueDate }}</td>
+            <td>
+              <span
+                class="status-badge"
+                [class]="'status-badge status-' + project.status.toLowerCase().replace(' ', '-')"
+                ><i></i>{{ project.status }}</span
+              >
+            </td>
+          </tr>
+        } @empty {
+          @if (!isLoading) {
+            <tr>
+              <td class="empty-row" colspan="5">No projects to show yet.</td>
+            </tr>
+          }
+          @if (isLoading) {
+            <tr>
+              <td class="empty-row" colspan="5">Loading projects…</td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+</article>

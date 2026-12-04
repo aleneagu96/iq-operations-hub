@@ -35,10 +35,7 @@ npm start
 ```
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-You can also run `npm start` from `frontend` to use the Angular CLI directly.
 
-<<<<<<< Updated upstream
-=======
 The dashboard gets its data from `GET /api/dashboard?period=week|month`. In
 development, [MSW](https://mswjs.io/) intercepts this request and returns local
 sample data from `src/app/mocks/handlers.ts`; its browser worker is served from
@@ -70,13 +67,7 @@ The dashboard follows a feature-based standalone-component structure:
 - The projects, tasks, and team views use `GET /api/projects`,
   `GET /api/tasks?assignee=me`, and `GET /api/team`, with the same development
   MSW setup as the dashboard.
-- Dashboard widget order is managed by `DashboardLayoutState` in NGXS. Use each
-  widget's drag handle to reorder widgets within its column; Angular CDK handles
-  the drag-and-drop interaction.
-- The repository root is an Nx workspace. Its `frontend` project exposes build,
-  serve, and Jest test targets, with caching for repeatable tasks.
 
->>>>>>> Stashed changes
 ## Code scaffolding
 
 Angular CLI includes powerful code scaffolding tools. To generate a new component, run:

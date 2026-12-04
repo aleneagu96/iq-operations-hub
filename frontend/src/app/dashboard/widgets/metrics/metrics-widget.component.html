@@ -1,0 +1,77 @@
+<section class="metric-grid" aria-label="Workspace overview">
+  <article class="metric-card">
+    <div class="metric-topline">
+      <span class="metric-label">Active projects</span
+      ><span class="metric-icon purple"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7.5h6l2 2h8v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-11Z" />
+          <path d="M4 9.5h16" /></svg
+      ></span>
+    </div>
+    <div class="metric-value">{{ isLoading ? '—' : dashboard?.activeProjects?.total }}</div>
+    <div class="metric-foot">
+      <span class="trend-up"
+        ><svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="m3 10 4-4 3 3 4-5" />
+          <path d="M10 4h4v4" />
+        </svg>
+        {{ dashboard?.activeProjects?.change }}%</span
+      ><span>vs. last month</span>
+    </div>
+  </article>
+  <article class="metric-card">
+    <div class="metric-topline">
+      <span class="metric-label">Tasks completed</span
+      ><span class="metric-icon green"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m5 12 4 4L19 6" />
+          <circle cx="12" cy="12" r="9" /></svg
+      ></span>
+    </div>
+    <div class="metric-value">{{ isLoading ? '—' : dashboard?.tasks?.completed }}</div>
+    <div class="metric-foot">
+      <span class="trend-up"
+        ><svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="m3 10 4-4 3 3 4-5" />
+          <path d="M10 4h4v4" />
+        </svg>
+        {{ dashboard?.tasks?.change }}%</span
+      ><span>vs. last month</span>
+    </div>
+  </article>
+  <article class="metric-card">
+    <div class="metric-topline">
+      <span class="metric-label">Tasks pending</span
+      ><span class="metric-icon amber"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" /></svg
+      ></span>
+    </div>
+    <div class="metric-value">{{ isLoading ? '—' : dashboard?.tasks?.pending }}</div>
+    <div class="metric-foot"><span class="neutral-pill">Across all projects</span></div>
+  </article>
+  <article class="metric-card">
+    <div class="metric-topline">
+      <span class="metric-label">Team capacity</span
+      ><span class="metric-icon blue"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="9" cy="8" r="3" />
+          <path d="M3.5 20v-1.5A4.5 4.5 0 0 1 8 14h2a4.5 4.5 0 0 1 4.5 4.5V20" />
+          <path d="M16 5.2a3 3 0 0 1 0 5.6m2 3.2a4.5 4.5 0 0 1 2.5 4V20" /></svg
+      ></span>
+    </div>
+    <div class="metric-value">
+      {{ isLoading ? '—' : dashboard?.teamWorkload?.assigned
+      }}<span class="metric-denominator">/{{ dashboard?.teamWorkload?.capacity }}</span>
+    </div>
+    <div class="capacity-track">
+      <span
+        [style.width.%]="
+          dashboard ? (dashboard.teamWorkload.assigned / dashboard.teamWorkload.capacity) * 100 : 0
+        "
+      ></span>
+    </div>
+    <div class="metric-foot"><span>Tasks assigned to your team</span></div>
+  </article>
+</section>
