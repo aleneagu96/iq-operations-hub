@@ -1,0 +1,14 @@
+{
+  "name": "iq-operations-hub",
+  "private": true,
+  "scripts": {
+    "build": "nx build iq-operations-hub",
+    "start": "nx serve iq-operations-hub",
+    "test": "nx test iq-operations-hub"
+  },
+  "devDependencies": {
+    "@angular-devkit/core": "~22.2.0",
+    "@nx/angular": "24.1.1",
+    "nx": "24.1.1"
+  }
+}

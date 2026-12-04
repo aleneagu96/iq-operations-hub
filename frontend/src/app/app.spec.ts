@@ -2,8 +2,11 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter, Router } from '@angular/router';
 import { TestBed } from '@angular/core/testing';
+import { provideStore, Store } from '@ngxs/store';
+import { firstValueFrom } from 'rxjs';
 import { App } from './app';
 import { routes } from './app.routes';
+import { DashboardLayoutState, SetDashboardWidgetOrder } from './dashboard/dashboard-layout.state';
 import type { DashboardData, TaskItem } from './shared/models';
 
 const dashboard: DashboardData = {
@@ -50,21 +53,40 @@ describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter(routes), provideHttpClient(), provideHttpClientTesting()],
+      providers: [
+        provideRouter(routes),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideStore([DashboardLayoutState]),
+      ],
     }).compileComponents();
     httpTestingController = TestBed.inject(HttpTestingController);
   });
 
   afterEach(() => httpTestingController.verify());
 
-  it('should create the app and request dashboard data', async () => {
+  it('updates dashboard widget order through NGXS', async () => {
+    const store = TestBed.inject(Store);
+
+    await firstValueFrom(
+      store.dispatch(
+        new SetDashboardWidgetOrder('leftColumn', ['projectProgress', 'taskChart']),
+      ),
+    );
+
+    expect(store.selectSnapshot(DashboardLayoutState.leftColumn)).toEqual([
+      'projectProgress',
+      'taskChart',
+    ]);
+  });
+
+  it('loads dashboard data', async () => {
     const fixture = TestBed.createComponent(App);
     await TestBed.inject(Router).navigateByUrl('/dashboard');
     fixture.detectChanges();
 
     expect(fixture.componentInstance).toBeTruthy();
-    const request = httpTestingController.expectOne('/api/dashboard?period=week');
-    request.flush(dashboard);
+    httpTestingController.expectOne('/api/dashboard?period=week').flush(dashboard);
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelector('h1')?.textContent).toContain(
@@ -73,7 +95,7 @@ describe('App', () => {
     expect(fixture.nativeElement.textContent).toContain('Website redesign');
   });
 
-  it('should show a retryable message when the dashboard request fails', async () => {
+  it('shows a retryable message when the dashboard request fails', async () => {
     const fixture = TestBed.createComponent(App);
     await TestBed.inject(Router).navigateByUrl('/dashboard');
     fixture.detectChanges();
@@ -85,7 +107,7 @@ describe('App', () => {
     );
   });
 
-  it('should switch the task chart from daily to weekly buckets for this month', async () => {
+  it('switches the task chart from daily to weekly buckets for this month', async () => {
     const fixture = TestBed.createComponent(App);
     await TestBed.inject(Router).navigateByUrl('/dashboard');
     fixture.detectChanges();
@@ -115,7 +137,7 @@ describe('App', () => {
     );
   });
 
-  it('should navigate to the Team page from the workload widget', async () => {
+  it('navigates to the Team page from the workload widget', async () => {
     const fixture = TestBed.createComponent(App);
     const router = TestBed.inject(Router);
     await router.navigateByUrl('/dashboard');
@@ -139,7 +161,7 @@ describe('App', () => {
     expect(fixture.nativeElement.querySelector('h1')?.textContent).toBe('Team');
   });
 
-  it('should navigate to My tasks and filter tasks by status', async () => {
+  it('navigates to My tasks and filters tasks by status', async () => {
     const fixture = TestBed.createComponent(App);
     const router = TestBed.inject(Router);
     await router.navigateByUrl('/tasks');
@@ -179,7 +201,7 @@ describe('App', () => {
     expect(fixture.nativeElement.querySelectorAll('.task-card')).toHaveLength(1);
   });
 
-  it('should load projects from the projects endpoint', async () => {
+  it('loads projects from the projects endpoint', async () => {
     const fixture = TestBed.createComponent(App);
     await TestBed.inject(Router).navigateByUrl('/projects');
     fixture.detectChanges();
@@ -190,7 +212,7 @@ describe('App', () => {
     expect(fixture.nativeElement.textContent).toContain('No projects to show yet.');
   });
 
-  it('should load team members from the team endpoint', async () => {
+  it('loads team members from the team endpoint', async () => {
     const fixture = TestBed.createComponent(App);
     await TestBed.inject(Router).navigateByUrl('/team');
     fixture.detectChanges();

@@ -17,20 +17,75 @@
   <app-metrics-widget [dashboard]="dashboard" [isLoading]="isLoading" />
 
   <section class="widget-columns">
-    <div class="widget-column">
-      <app-task-chart-widget
-        [dashboard]="dashboard"
-        [period]="period"
-        (periodChange)="setPeriod($event)"
-      />
-      <app-project-progress-widget
-        [projects]="dashboard?.projectProgress ?? []"
-        [isLoading]="isLoading"
-      />
+    <div
+      class="widget-column"
+      cdkDropList
+      [cdkDropListData]="leftColumnWidgets"
+      aria-label="Left dashboard widgets"
+      (cdkDropListDropped)="reorderWidgets($event, 'leftColumn')"
+    >
+      @for (widgetId of leftColumnWidgets; track widgetId) {
+        <article class="widget-item" cdkDrag [cdkDragData]="widgetId">
+          <button
+            class="widget-drag-handle"
+            type="button"
+            cdkDragHandle
+            [attr.aria-label]="'Reorder ' + widgetLabels[widgetId] + ' widget'"
+            title="Drag to reorder"
+          >
+            <span aria-hidden="true">⠿</span>
+            <span>Drag to reorder</span>
+          </button>
+          @switch (widgetId) {
+            @case ('taskChart') {
+              <app-task-chart-widget
+                [dashboard]="dashboard"
+                [period]="period"
+                (periodChange)="setPeriod($event)"
+              />
+            }
+            @case ('projectProgress') {
+              <app-project-progress-widget
+                [projects]="dashboard?.projectProgress ?? []"
+                [isLoading]="isLoading"
+              />
+            }
+          }
+        </article>
+      }
     </div>
-    <div class="widget-column">
-      <app-team-workload-widget [workload]="dashboard?.teamWorkload ?? null" />
-      <app-activity-widget [activities]="dashboard?.recentActivity ?? []" [isLoading]="isLoading" />
+    <div
+      class="widget-column"
+      cdkDropList
+      [cdkDropListData]="rightColumnWidgets"
+      aria-label="Right dashboard widgets"
+      (cdkDropListDropped)="reorderWidgets($event, 'rightColumn')"
+    >
+      @for (widgetId of rightColumnWidgets; track widgetId) {
+        <article class="widget-item" cdkDrag [cdkDragData]="widgetId">
+          <button
+            class="widget-drag-handle"
+            type="button"
+            cdkDragHandle
+            [attr.aria-label]="'Reorder ' + widgetLabels[widgetId] + ' widget'"
+            title="Drag to reorder"
+          >
+            <span aria-hidden="true">⠿</span>
+            <span>Drag to reorder</span>
+          </button>
+          @switch (widgetId) {
+            @case ('teamWorkload') {
+              <app-team-workload-widget [workload]="dashboard?.teamWorkload ?? null" />
+            }
+            @case ('activity') {
+              <app-activity-widget
+                [activities]="dashboard?.recentActivity ?? []"
+                [isLoading]="isLoading"
+              />
+            }
+          }
+        </article>
+      }
     </div>
   </section>
 

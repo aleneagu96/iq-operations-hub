@@ -2,12 +2,36 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
 
-## Development server
+## Technologies
 
-To start a local development server, run:
+| Technology | What it does in this project |
+| --- | --- |
+| **Angular 22** | Provides the frontend framework: standalone components, templates, dependency injection, and routing for the dashboard and workspace pages. |
+| **TypeScript** | The application language. It adds types to component logic, API responses, and shared workspace models. |
+| **NGXS** | Manages dashboard widget layout state. The dashboard reads widget order from the store and dispatches an action when widgets are reordered. |
+| **RxJS** | Provides the `Observable`-based flow used by `HttpClient` for workspace API requests. |
+| **Nx** | Manages the repository workspace and provides cached build, serve, and test targets for the frontend project. |
+| **MSW** | Mocks the REST API in development, returning sample dashboard, project, task, and team data without requiring a backend. |
+| **Jest** | Runs unit and integration-style component tests with Angular TestBed and the HTTP testing utilities. |
+| **Angular CDK** | Supplies drag-and-drop behavior so users can reorder dashboard widgets. |
+| **SCSS** | Styles the application, including shared visual primitives and component-specific layouts. |
+
+## Install dependencies
+
+The Nx workspace and Angular app use separate package manifests. From the
+repository root, install both:
 
 ```bash
-ng serve
+npm ci
+npm ci --prefix frontend
+```
+
+## Development server
+
+Start the app through Nx from the repository root:
+
+```bash
+npm start
 ```
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
@@ -60,7 +84,13 @@ ng generate --help
 
 ## Building
 
-To build the project run:
+From the repository root, build through Nx:
+
+```bash
+npm run build
+```
+
+Or run the Angular CLI directly from `frontend`:
 
 ```bash
 ng build
@@ -70,7 +100,13 @@ This will compile your project and store the build artifacts in the `dist/` dire
 
 ## Running unit tests
 
-To execute unit tests with [Jest](https://jestjs.io/) and Angular TestBed, run:
+From the repository root, execute Jest through Nx:
+
+```bash
+npm test
+```
+
+Or run [Jest](https://jestjs.io/) with Angular TestBed directly from `frontend`:
 
 ```bash
 npm test
@@ -85,9 +121,9 @@ npm run test:watch
 ## Continuous integration
 
 The GitHub Actions frontend workflow runs on pushes and pull requests. It uses
-Node.js 22.22.3, installs dependencies with `npm ci`, runs the Jest tests, and
-builds the application. Commit `package-lock.json` along with dependency changes
-so CI uses the same dependency versions.
+Node.js 22.22.3, installs both the Nx and frontend dependencies, and runs the
+Jest tests and Angular build through Nx. Commit both lockfiles along with
+dependency changes so CI uses the same dependency versions.
 
 ## Running end-to-end tests
 
