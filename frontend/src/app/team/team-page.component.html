@@ -1,0 +1,60 @@
+<section class="resource-page">
+  <header class="resource-heading">
+    <div>
+      <div class="eyebrow">WORKSPACE</div>
+      <h1>Team</h1>
+      <p>See who’s working on what across your workspace.</p>
+    </div>
+    @if (!isLoading && !errorMessage) {
+      <div class="team-summary">
+        <span
+          ><strong>{{ members.length }}</strong> members</span
+        >
+        <span
+          ><strong>{{ completedTasks }}/{{ assignedTasks }}</strong> tasks complete</span
+        >
+      </div>
+    }
+  </header>
+
+  @if (errorMessage) {
+    <p class="error-message" role="alert">{{ errorMessage }}</p>
+  } @else {
+    <section class="member-grid" aria-label="Team members">
+      @for (member of members; track member.name) {
+        <article class="member-card">
+          <div class="member-heading">
+            <span class="avatar" [class]="'avatar avatar-' + member.color">{{
+              member.initials
+            }}</span>
+            <span class="member-identity"
+              ><strong>{{ member.name }}</strong
+              ><small>{{ member.role }}</small></span
+            >
+          </div>
+          <div class="workload-label">
+            <span>Task completion</span
+            ><strong>{{ member.completedTasks }} of {{ member.assignedTasks }}</strong>
+          </div>
+          <div class="workload-track">
+            <span
+              [style.width.%]="(member.completedTasks / member.assignedTasks) * 100"
+              [class]="'progress-' + member.color"
+            ></span>
+          </div>
+          <p class="member-footnote">
+            {{ member.assignedTasks - member.completedTasks }} open
+            {{ member.assignedTasks - member.completedTasks === 1 ? 'task' : 'tasks' }}
+          </p>
+        </article>
+      } @empty {
+        @if (!isLoading) {
+          <p class="empty-state">No team members to show.</p>
+        }
+      }
+      @if (isLoading) {
+        <p class="empty-state">Loading team members…</p>
+      }
+    </section>
+  }
+</section>

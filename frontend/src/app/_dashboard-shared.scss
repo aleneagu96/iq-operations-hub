@@ -1,0 +1,167 @@
+h2,
+p {
+  margin: 0;
+}
+
+.panel {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #e9eaf0;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(27 31 48 / 2%);
+}
+
+.progress-track {
+  width: 51px;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #f0eff5;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.panel-heading h2 {
+  color: #303145;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.15px;
+}
+
+.panel-heading p {
+  margin-top: 6px;
+  color: #8a8b9b;
+  font-size: 12px;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8263ed;
+}
+
+.avatar {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgb(30 30 55 / 5%);
+  border-radius: 50%;
+  font-size: 9px;
+  font-weight: 650;
+}
+
+.avatar-profile {
+  background: #fae7d8;
+  color: #754322;
+}
+
+.avatar-violet {
+  background: #f0e9ff;
+  color: #5d409f;
+}
+
+.avatar-blue {
+  background: #e5f0ff;
+  color: #315b91;
+}
+
+.avatar-orange {
+  background: #fff0df;
+  color: #754713;
+}
+
+.avatar-pink {
+  background: #ffebf0;
+  color: #87354f;
+}
+
+.avatar-green {
+  background: #e5f5ea;
+  color: #326b43;
+}
+
+.progress-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.progress-violet {
+  background: #8062eb;
+}
+
+.progress-blue {
+  background: #5689df;
+}
+
+.progress-orange {
+  background: #e7a54e;
+}
+
+.progress-pink {
+  background: #df7395;
+}
+
+.progress-green {
+  background: #48ad78;
+}
+
+.panel-link,
+.text-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #7154dc;
+  font-size: 12px;
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.panel-link {
+  justify-content: center;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f4;
+}
+
+.panel-link span,
+.text-link span {
+  font-size: 13px;
+}
+
+.text-link {
+  padding-top: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 600px) {
+  .panel {
+    padding: 14px;
+  }
+
+  .panel-heading h2 {
+    font-size: 14px;
+  }
+
+  .panel-heading p {
+    font-size: 11px;
+  }
+}

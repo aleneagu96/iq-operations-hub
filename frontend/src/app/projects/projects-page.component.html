@@ -1,0 +1,22 @@
+<section class="resource-page">
+  <header class="resource-heading">
+    <div>
+      <div class="eyebrow">WORKSPACE</div>
+      <h1>Projects</h1>
+      <p>Track progress and see what your teams are delivering.</p>
+    </div>
+    @if (!isLoading && !errorMessage) {
+      <span class="summary-pill">{{ projects.length }} projects</span>
+    }
+  </header>
+
+  @if (errorMessage) {
+    <p class="error-message" role="alert">{{ errorMessage }}</p>
+  } @else {
+    <app-project-progress-widget
+      [projects]="projects"
+      [isLoading]="isLoading"
+      [showViewAll]="false"
+    />
+  }
+</section>

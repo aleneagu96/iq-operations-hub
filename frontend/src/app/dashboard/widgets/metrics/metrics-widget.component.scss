@@ -1,0 +1,172 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.metric-card {
+  min-height: 135px;
+  padding: 15px 16px 12px;
+  border: 1px solid #e9eaf0;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(27 31 48 / 2%);
+}
+
+.metric-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.metric-label {
+  color: #77798b;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.metric-icon {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 7px;
+}
+
+.metric-icon svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.55;
+}
+
+.metric-icon.purple {
+  background: #f1edff;
+  color: #7658e9;
+}
+
+.metric-icon.green {
+  background: #eaf8f1;
+  color: #39a779;
+}
+
+.metric-icon.amber {
+  background: #fff5e7;
+  color: #e39b3d;
+}
+
+.metric-icon.blue {
+  background: #ebf3ff;
+  color: #5588df;
+}
+
+.metric-value {
+  margin-top: 5px;
+  color: #28293d;
+  font-size: 29px;
+  font-weight: 650;
+  letter-spacing: -1px;
+  line-height: 1.15;
+}
+
+.metric-denominator {
+  color: #8b8d9d;
+  font-size: 16px;
+  font-weight: 450;
+  letter-spacing: -0.3px;
+}
+
+.metric-foot {
+  display: flex;
+  min-height: 19px;
+  align-items: center;
+  gap: 6px;
+  margin-top: 7px;
+  color: #8c8d9c;
+  font-size: 11px;
+}
+
+.trend-up {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: #269b69;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.trend-up svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.neutral-pill {
+  color: #858696;
+}
+
+.capacity-track {
+  height: 4px;
+  overflow: hidden;
+  margin-top: 8px;
+  border-radius: 99px;
+  background: #f0eff5;
+}
+
+.capacity-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #8062eb;
+}
+
+.metric-card:last-child .metric-foot {
+  margin-top: 5px;
+}
+
+@media (max-width: 1200px) {
+  .metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .metric-grid {
+    gap: 12px;
+  }
+
+  .metric-card {
+    min-height: 127px;
+    padding: 12px;
+  }
+
+  .metric-label {
+    font-size: 11px;
+  }
+
+  .metric-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .metric-value {
+    margin-top: 10px;
+    font-size: 25px;
+  }
+
+  .metric-foot {
+    font-size: 10px;
+  }
+}

@@ -12,6 +12,38 @@ ng serve
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
+The dashboard gets its data from `GET /api/dashboard?period=week|month`. In
+development, [MSW](https://mswjs.io/) intercepts this request and returns local
+sample data from `src/app/mocks/handlers.ts`; its browser worker is served from
+`public/mockServiceWorker.js`. MSW is started before Angular bootstraps and is
+disabled in production builds. Replace the mock handler with the real API when
+the backend is available.
+
+The dashboard follows a feature-based standalone-component structure:
+
+- `src/app/app.ts` is the lightweight application root.
+- `src/app/dashboard/dashboard-page.component.ts` loads dashboard data and
+  coordinates page-level interactions.
+- `src/app/app-shell/` provides the shared sidebar/navigation shell.
+- The sidebar routes to the dashboard, projects, my tasks, and team views.
+  Reports and account/settings controls are omitted until those destinations
+  have real functionality.
+- `src/app/dashboard/widgets/` contains one folder per dashboard widget:
+  `metrics/`, `task-chart/`, `team-workload/`, and `activity/`. Each folder keeps
+  its standalone component, template, and styles together. Widgets receive data
+  from the page through inputs; the task chart emits period changes.
+- `src/app/shared/` contains reusable project progress UI and contracts used by
+  multiple workspace views.
+- Each widget keeps its template, TypeScript, and component-scoped SCSS beside
+  one another. Dashboard content styles live with the page; responsive shell
+  navigation styles live in `src/app/dashboard/dashboard-shell.scss`. Shared
+  primitives are in `src/app/_dashboard-shared.scss`.
+- `src/app/shared/models.ts` defines the shared workspace data contracts.
+- `src/app/operations-api.service.ts` owns requests for the workspace endpoints.
+- The projects, tasks, and team views use `GET /api/projects`,
+  `GET /api/tasks?assignee=me`, and `GET /api/team`, with the same development
+  MSW setup as the dashboard.
+
 ## Code scaffolding
 
 Angular CLI includes powerful code scaffolding tools. To generate a new component, run:

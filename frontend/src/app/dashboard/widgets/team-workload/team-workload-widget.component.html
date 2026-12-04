@@ -1,0 +1,48 @@
+<article class="panel workload-panel" id="team">
+  <div class="panel-heading">
+    <div>
+      <h2>Team workload</h2>
+      <p>How work is spread across the team</p>
+    </div>
+  </div>
+  <div class="workload-total">
+    <div
+      class="workload-donut"
+      [style.--workload]="workload ? (workload.assigned / workload.capacity) * 100 + '%' : '0%'"
+    >
+      <div>
+        <strong>{{ workload?.assigned ?? '—' }}</strong><span>assigned</span>
+      </div>
+    </div>
+    <div class="capacity-legend">
+      <span
+        ><i class="legend-dot violet-dot"></i>Assigned
+        <strong>{{ workload?.assigned ?? '—' }}</strong></span
+      ><span
+        ><i class="legend-dot gray-dot"></i>Available
+        <strong>{{ workload ? workload.capacity - workload.assigned : '—' }}</strong></span
+      >
+    </div>
+  </div>
+  <div class="member-list">
+    @for (member of workload?.members ?? []; track member.name) {
+      <div class="member-row">
+        <span class="avatar" [class]="'avatar avatar-' + member.color">{{ member.initials }}</span>
+        <span class="member-info"
+          ><strong>{{ member.name }}</strong
+          ><small>{{ member.role }}</small></span
+        >
+        <div class="member-tasks">
+          <div class="member-progress">
+            <span
+              [style.width.%]="(member.completedTasks / member.assignedTasks) * 100"
+              [class]="'progress-' + member.color"
+            ></span>
+          </div>
+          <small>{{ member.completedTasks }}/{{ member.assignedTasks }}</small>
+        </div>
+      </div>
+    }
+  </div>
+  <a class="panel-link" routerLink="/team">View team <span aria-hidden="true">→</span></a>
+</article>

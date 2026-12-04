@@ -1,0 +1,152 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.member-progress {
+  width: 44px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #f0eff5;
+}
+
+.workload-panel {
+  padding-bottom: 13px;
+}
+
+.workload-total {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 16px 0;
+  padding: 0 3px 13px;
+  border-bottom: 1px solid #f0f0f4;
+}
+
+.workload-donut {
+  display: grid;
+  width: 76px;
+  height: 76px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(#8062eb var(--workload), #f0eef6 var(--workload) 100%);
+  transform: rotate(-90deg);
+}
+
+.workload-donut > div {
+  display: flex;
+  width: 59px;
+  height: 59px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff;
+  transform: rotate(90deg);
+}
+
+.workload-donut strong {
+  color: #343548;
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1;
+}
+
+.workload-donut span {
+  margin-top: 4px;
+  color: #8d8e9c;
+  font-size: 10px;
+}
+
+.capacity-legend {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+}
+
+.capacity-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #77798b;
+  font-size: 11px;
+}
+
+.capacity-legend strong {
+  margin-left: auto;
+  color: #3a3b4e;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.violet-dot {
+  background: #8062eb;
+}
+
+.gray-dot {
+  background: #dddde5;
+}
+
+.member-list {
+  display: grid;
+}
+
+.member-row {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid #f0f0f4;
+}
+
+.member-info {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.member-info strong {
+  overflow: hidden;
+  color: #414255;
+  font-size: 11px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.member-info small {
+  overflow: hidden;
+  color: #9596a3;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.member-tasks {
+  display: flex;
+  width: 83px;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.member-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.member-tasks small {
+  color: #77798b;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .workload-total {
+    margin: 14px 0;
+  }
+}
