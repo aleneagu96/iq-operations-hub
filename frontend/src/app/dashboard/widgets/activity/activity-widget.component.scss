@@ -1,0 +1,63 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.activity-panel {
+  padding-bottom: 13px;
+}
+
+.activity-list {
+  display: grid;
+  margin-top: 16px;
+}
+
+.activity-row {
+  display: flex;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f4;
+}
+
+.activity-row:last-child {
+  border-bottom: 0;
+}
+
+.activity-row .avatar {
+  width: 32px;
+  height: 32px;
+}
+
+.activity-copy {
+  min-width: 0;
+}
+
+.activity-copy p {
+  color: #7d7e8e;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.activity-copy strong {
+  color: #464759;
+  font-weight: 600;
+}
+
+.activity-copy a {
+  color: #6650bd;
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.activity-copy > span {
+  display: block;
+  margin-top: 3px;
+  color: #a0a1ad;
+  font-size: 10px;
+}
+
+.empty-activity {
+  padding: 18px 0;
+  color: #8a8b9b;
+  font-size: 12px;
+}

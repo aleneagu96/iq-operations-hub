@@ -1,0 +1,56 @@
+<article class="panel task-chart-panel" id="tasks">
+  <div class="panel-heading">
+    <div>
+      <h2>Tasks overview</h2>
+      <p>Keep an eye on your team’s momentum</p>
+    </div>
+    <label class="select-wrap">
+      <span class="visually-hidden">Chart period</span>
+      <select
+        aria-label="Chart period"
+        [ngModel]="period"
+        (ngModelChange)="periodChange.emit($event)"
+      >
+        <option value="week">This week</option>
+        <option value="month">This month</option>
+      </select>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4" /></svg>
+    </label>
+  </div>
+  <div class="chart-summary">
+    <strong>{{ dashboard ? completedTotal : '—' }}</strong><span
+      >tasks completed this {{ period }}</span
+    ><span class="chart-legend"><i></i>Completed</span
+    ><span class="chart-legend pending-legend"><i></i>Pending</span>
+  </div>
+  <div
+    class="bar-chart"
+    role="img"
+    [attr.aria-label]="'Completed and pending tasks by ' + (period === 'week' ? 'day' : 'week')"
+  >
+    <div class="chart-gridlines">
+      @for (tick of chartTicks; track $index) {
+        <span>{{ tick }}</span>
+      }
+    </div>
+    <div class="chart-columns">
+      @for (point of chartData; track point.label) {
+        <div class="chart-column">
+          <div class="bar-stack">
+            <span
+              class="bar-segment bar-pending"
+              [style.height.px]="chartHeight(point.pending)"
+              [title]="point.pending + ' pending'"
+            ></span>
+            <span
+              class="bar-segment bar-completed"
+              [style.height.px]="chartHeight(point.completed)"
+              [title]="point.completed + ' completed'"
+            ></span>
+          </div>
+          <span class="day-label">{{ point.label }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</article>

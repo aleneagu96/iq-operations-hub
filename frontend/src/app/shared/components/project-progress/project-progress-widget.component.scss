@@ -1,0 +1,172 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.projects-panel {
+  padding: 17px 18px 4px;
+}
+
+.project-table-wrap {
+  overflow-x: auto;
+  margin-top: 16px;
+}
+
+.project-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.project-table th {
+  height: 36px;
+  border-bottom: 1px solid #ececf1;
+  color: #9697a5;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+}
+
+.project-table td {
+  height: 58px;
+  border-bottom: 1px solid #f0f0f4;
+}
+
+.project-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.project-table th:first-child,
+.project-table td:first-child {
+  padding-left: 1px;
+}
+
+.project-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.project-name > span:last-child {
+  display: grid;
+  gap: 3px;
+}
+
+.project-name strong {
+  color: #454658;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.project-name small {
+  color: #999aa7;
+  font-size: 10px;
+}
+
+.project-mark {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.mark-violet {
+  background: #f1edff;
+  color: #785be3;
+}
+
+.mark-blue {
+  background: #edf4ff;
+  color: #5685d3;
+}
+
+.mark-orange {
+  background: #fff4e8;
+  color: #d6913d;
+}
+
+.mark-green {
+  background: #eaf7ef;
+  color: #49a870;
+}
+
+.avatar-stack {
+  display: flex;
+  padding-left: 2px;
+}
+
+.avatar-small {
+  width: 25px;
+  height: 25px;
+  margin-left: -4px;
+  border: 2px solid #fff;
+  font-size: 7px;
+}
+
+.project-progress {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.project-progress small {
+  color: #77798b;
+  font-size: 10px;
+}
+
+.due-date {
+  color: #77798b;
+  font-size: 10px;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 6px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 550;
+}
+
+.status-badge i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-on-track {
+  background: #edf8f1;
+  color: #40895e;
+}
+
+.status-at-risk {
+  background: #fff5e9;
+  color: #b57932;
+}
+
+.status-completed {
+  background: #f0edff;
+  color: #7159c0;
+}
+
+.empty-row {
+  color: #8a8b9b;
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .projects-panel {
+    padding: 14px 12px 4px;
+  }
+
+  .project-table {
+    min-width: 545px;
+  }
+}
